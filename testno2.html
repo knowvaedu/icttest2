@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কম্পিউটার ও তথ্য প্রযুক্তি</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a202c, #2d3748);
+            min-height: 100vh;
+            font-family: 'Noto Serif Bengali', serif;
+            color: #e2e8f0;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        .question {
+            margin-bottom: 1.5rem;
+        }
+        .option {
+            display: block;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .option input {
+            margin-right: 0.5rem;
+        }
+        .result-container {
+            display: none;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 0.5rem;
+        }
+        .correct {
+            background: #10b981 !important;
+            color: white;
+        }
+        .incorrect {
+            background: #ef4444 !important;
+            color: white;
+        }
+        h1, h2 {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1 class="text-3xl font-bold text-center mb-6">Test No: 2 ( ১০০ টি প্রশ্ন)</h1>
+        <h2 class="text-xl text-center mb-4">বিষয়: কম্পিউটারের ইতিহাস, কম্পিউটারের প্রকারভেদ </h2>
+        <div id="quiz">
+            </div>
+        <button onclick="submitQuiz()" class="mt-4 px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">কুইজ জমা দিন</button>
+        <div id="result" class="result-container">
+            <h2 class="text-2xl font-bold">আপনার স্কোর: <span id="score"></span>/100</h2>
+            <div id="correct-answers"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { question: "প্রথম গণনা যন্ত্রের নাম কী?", options: ["অ্যাবাকাস", "স্লাইড রুল", "প্যাসকেলাইন", "ডিফারেন্স ইঞ্জিন"], correct: 0 },
+            { question: "কম্পিউটারের জনক কে?", options: ["জন ভন নিউম্যান", "চার্লস ব্যাবেজ", "ব্লেইজ প্যাসকেল", "হাওয়ার্ড এইকিন"], correct: 1 },
+            { question: "প্রথম প্রোগ্রামিং ধারণার প্রবর্তক কে?", options: ["চার্লস ব্যাবেজ", "লেডি অ্যাডা লাভলেস", "জন ভন নিউম্যান", "অ্যালান টুরিং"], correct: 1 },
+            { question: "প্রথম ইলেকট্রনিক কম্পিউটার কোনটি?", options: ["EDSAC", "ENIAC", "UNIVAC", "EDVAC"], correct: 1 },
+            { question: "কোন কম্পিউটারটি প্রথম বাইনারি সিস্টেম ব্যবহার করেছিল?", options: ["ENIAC", "EDVAC", "UNIVAC", "IBM 701"], correct: 1 },
+            { question: "প্রথম প্রজন্মের কম্পিউটারগুলোতে কী ব্যবহার করা হয়েছিল?", options: ["ট্রানজিস্টর", "ইন্টিগ্রেটেড সার্কিট (IC)", "ভ্যাকুয়াম টিউব", "মাইক্রোপ্রসেসর"], correct: 2 },
+            { question: "প্রথম বাণিজ্যিক কম্পিউটার কোনটি?", options: ["ENIAC", "IBM PC", "UNIVAC I", "Apple I"], correct: 2 },
+            { question: "একটি মাইক্রোকম্পিউটারকে কী বলা হয়?", options: ["সুপারকম্পিউটার", "পার্সোনাল কম্পিউটার (PC)", "মেইনফ্রেম", "ওয়ার্কস্টেশন"], correct: 1 },
+            { question: "ল্যাপটপ কোন ধরনের কম্পিউটারের অন্তর্ভুক্ত?", options: ["মেইনফ্রেম কম্পিউটার", "মাইক্রোকম্পিউটার", "সুপারকম্পিউটার", "মিনি কম্পিউটার"], correct: 1 },
+            { question: "কৃত্রিম বুদ্ধিমত্তা (AI)-এর জন্য কোন প্রজন্মের কম্পিউটার উপযুক্ত?", options: ["তৃতীয় প্রজন্ম", "চতুর্থ প্রজন্ম", "পঞ্চম প্রজন্ম", "প্রথম প্রজন্ম"], correct: 2 },
+            { question: "কম্পিউটারকে প্রধানত কয়ভাগে ভাগ করা যায়?", options: ["২", "৩", "৪", "৫"], correct: 1 },
+            { question: "ডিফারেন্স ইঞ্জিন কে তৈরি করেন?", options: ["ব্লেইজ প্যাসকেল", "চার্লস ব্যাবেজ", "লেডি অ্যাডা লাভলেস", "হাওয়ার্ড এইকিন"], correct: 1 },
+            { question: "কোন কম্পিউটারটি পার্সোনাল কম্পিউটারের তুলনায় দ্রুত ও শক্তিশালী?", options: ["মাইক্রোকম্পিউটার", "মিনি কম্পিউটার", "মেইনফ্রেম", "সুপারকম্পিউটার"], correct: 1 },
+            { question: "কোন কম্পিউটারটি আবহাওয়ার পূর্বাভাস ও পারমাণবিক গবেষণার জন্য ব্যবহৃত হয়?", options: ["মিনি কম্পিউটার", "মেইনফ্রেম", "সুপারকম্পিউটার", "পার্সোনাল কম্পিউটার"], correct: 2 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ট্রানজিস্টর ব্যবহার শুরু হয়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 1 },
+            { question: "প্রথম মাইক্রোপ্রসেসর কোনটি?", options: ["Intel 4004", "Intel 8086", "Zilog Z80", "Motorola 68000"], correct: 0 },
+            { question: "মেইনফ্রেম কম্পিউটার সাধারণত কোন কাজে ব্যবহৃত হয়?", options: ["ব্যক্তিগত ব্যবহার", "ছোট ব্যবসার ডেটা প্রসেসিং", "বড় প্রতিষ্ঠানের ডেটা প্রসেসিং", "গেমিং"], correct: 2 },
+            { question: "অ্যানালগ ও ডিজিটাল কম্পিউটারের সমন্বয়ে গঠিত কম্পিউটার কোনটি?", options: ["মাইক্রোকম্পিউটার", "মেইনফ্রেম", "হাইব্রিড কম্পিউটার", "সুপারকম্পিউটার"], correct: 2 },
+            { question: "কোন ধরনের কম্পিউটারকে “কম্পিউটার অন এ চিপ” বলা হয়?", options: ["মিনি কম্পিউটার", "মেইনফ্রেম", "মাইক্রোকম্পিউটার", "সুপারকম্পিউটার"], correct: 2 },
+            { question: "চতুর্থ প্রজন্মের কম্পিউটারের প্রধান বৈশিষ্ট্য কী?", options: ["ভ্যাকুয়াম টিউব", "ট্রানজিস্টর", "ইন্টিগ্রেটেড সার্কিট (IC)", "মাইক্রোপ্রসেসর"], correct: 3 },
+            { question: "অ্যানালিটিক্যাল ইঞ্জিন কত সালে তৈরি করা হয়েছিল?", options: ["১৮২০", "১৮৩৩", "১৯৪০", "১৯৫১"], correct: 1 },
+            { question: "UNIVAC-এর পূর্ণরূপ কী?", options: ["Universal Analog Computer", "Universal Automatic Computer", "Unique Automatic Computer", "Universal Assembly Computer"], correct: 1 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ইন্টিগ্রেটেড সার্কিট (IC) ব্যবহৃত হয়েছিল?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 2 },
+            { question: "কোন কম্পিউটারটি প্রথম বাইনারি সিস্টেম ব্যবহার করে?", options: ["ENIAC", "EDVAC", "UNIVAC", "IBM 701"], correct: 1 },
+            { question: "কোন ধরনের কম্পিউটার নিরবিচ্ছিন্ন ডেটা প্রসেস করে?", options: ["ডিজিটাল", "অ্যানালগ", "হাইব্রিড", "সুপার"], correct: 1 },
+            { question: "কোন ধরনের কম্পিউটার বিচ্ছিন্ন ডেটা প্রসেস করে?", options: ["ডিজিটাল", "অ্যানালগ", "হাইব্রিড", "সুপার"], correct: 0 },
+            { question: "দ্বিতীয় প্রজন্মের কম্পিউটারের সময়কাল কত?", options: ["১৯৪০-১৯৫৬", "১৯৫৬-১৯৬৩", "১৯৬৪-১৯৭১", "১৯৭১-বর্তমান"], correct: 1 },
+            { question: "প্রথম প্রোগ্রামিং ভাষা কোনটি?", options: ["FORTRAN", "COBOL", "C++", "অ্যাসেম্বলি ল্যাঙ্গুয়েজ"], correct: 3 },
+            { question: "ট্যাবলেটের মতো বহনযোগ্য কম্পিউটারকে কী বলা হয়?", options: ["ডেস্কটপ", "ল্যাপটপ", "পামটপ", "নোটবুক"], correct: 2 },
+            { question: "কোন কম্পিউটারকে 'ওয়ার্কস্টেশন' বলা হয়?", options: ["মিনি কম্পিউটার", "মেইনফ্রেম", "সুপারকম্পিউটার", "মাইক্রোকম্পিউটার"], correct: 0 },
+            { question: "ENIAC কোন দেশের প্রথম ইলেকট্রনিক কম্পিউটার?", options: ["যুক্তরাষ্ট্র", "জার্মানি", "যুক্তরাজ্য", "জাপান"], correct: 0 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ম্যাগনেটিক কোর মেমরি ব্যবহার করা হয়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 1 },
+            { question: "কোন কোম্পানি প্রথম মিনি কম্পিউটার তৈরি করে?", options: ["IBM", "Apple", "Digital Equipment Corporation (DEC)", "Microsoft"], correct: 2 },
+            { question: "প্রথম মাইক্রোপ্রসেসর Intel 4004 কত বিটের ছিল?", options: ["৮ বিট", "১৬ বিট", "৩২ বিট", "৪ বিট"], correct: 3 },
+            { question: "কোন প্রজন্মের কম্পিউটারে VLSI টেকনোলজি ব্যবহৃত হয়?", options: ["দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম"], correct: 2 },
+            { question: "মেইনফ্রেম কম্পিউটারের উদাহরণ কোনটি?", options: ["Apple II", "IBM System/360", "UNIVAC I", "Macintosh"], correct: 1 },
+            { question: "কোন কম্পিউটারটি প্রথম সফলভাবে বাণিজ্যিকীকরণ করা হয়?", options: ["ENIAC", "UNIVAC I", "IBM PC", "Apple II"], correct: 1 },
+            { question: "আধুনিক ডিজিটাল কম্পিউটারের পূর্বসূরি হিসেবে কোনটিকে বিবেচনা করা হয়?", options: ["অ্যাবাকাস", "মার্ক-১", "ডিফারেন্স ইঞ্জিন", "অ্যানালিটিক্যাল ইঞ্জিন"], correct: 3 },
+            { question: "কোন কম্পিউটারটি প্রথম প্রোগ্রাম করা সম্ভব ছিল?", options: ["প্যাসকেলাইন", "অ্যাবাকাস", "অ্যানালিটিক্যাল ইঞ্জিন", "ENIAC"], correct: 2 },
+            { question: "ডিজিটাল ক্যামেরায় ব্যবহৃত মেমরি কার্ড কোন ধরনের স্টোরেজ?", options: ["ফ্ল্যাশ মেমরি", "RAM", "ROM", "হার্ড ডিস্ক"], correct: 0 },
+            { question: "কোন কম্পিউটারটি প্রথম সম্পূর্ণ ইলেকট্রনিক কম্পিউটার হিসেবে পরিচিত?", options: ["Mark-I", "ENIAC", "UNIVAC I", "IBM 701"], correct: 1 },
+            { question: "কোন কম্পিউটারটি বড় ব্যবসা প্রতিষ্ঠান, ব্যাংক ও সরকারি অফিসে ব্যবহৃত হয়?", options: ["মাইক্রোকম্পিউটার", "মিনি কম্পিউটার", "মেইনফ্রেম কম্পিউটার", "সুপারকম্পিউটার"], correct: 2 },
+            { question: "কোন কম্পিউটারকে 'ইঞ্জিনিয়ারিং ওয়ার্কস্টেশন' বলা হয়?", options: ["মিনি কম্পিউটার", "মেইনফ্রেম", "সুপারকম্পিউটার", "মাইক্রোকম্পিউটার"], correct: 0 },
+            { question: "IBM PC কত সালে বাজারে আসে?", options: ["১৯৭৬", "১৯৮১", "১৯৯০", "১৯৯৫"], correct: 1 },
+            { question: "UNIVAC I কত সালে তৈরি হয়েছিল?", options: ["১৯৪০", "১৯৪৫", "১৯৫১", "১৯৫৬"], correct: 2 },
+            { question: "প্যাসকেলাইন কে আবিষ্কার করেন?", options: ["জন নেপিয়ার", "ব্লেইজ প্যাসকেল", "গটফ্রাইড লাইবনিজ", "চার্লস ব্যাবেজ"], correct: 1 },
+            { question: "কোন প্রজন্মের কম্পিউটারে অপারেটিং সিস্টেমের ধারণা শুরু হয়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 2 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ইন্টারনেট ও গ্রাফিক্যাল ইউজার ইন্টারফেস (GUI) জনপ্রিয় হয়?", options: ["দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম"], correct: 2 },
+            { question: "সুপারকম্পিউটারের গতি কোন এককে পরিমাপ করা হয়?", options: ["MIPS", "BPS", "FLOPS", "HZ"], correct: 2 },
+            { question: "কোন কম্পিউটারকে 'পামটপ' বলা হয়?", options: ["ট্যাবলেট", "ল্যাপটপ", "ডেস্কটপ", "নোটবুক"], correct: 0 },
+            { question: "ENIAC কোন ধরনের কম্পিউটার?", options: ["ডিজিটাল", "অ্যানালগ", "হাইব্রিড", "মেকানিক্যাল"], correct: 0 },
+            { question: "দ্বিতীয় প্রজন্মের কম্পিউটারের একটি উদাহরণ?", options: ["IBM 1401", "ENIAC", "Apple II", "Macintosh"], correct: 0 },
+            { question: "তৃতীয় প্রজন্মের কম্পিউটারের সময়কাল কত?", options: ["১৯৫৬-১৯৬৩", "১৯৬৪-১৯৭১", "১৯৭১-বর্তমান", "১৯৯০-বর্তমান"], correct: 1 },
+            { question: "অ্যাবাকাস কোন দেশ থেকে এসেছে?", options: ["ভারত", "রোম", "গ্রিস", "চীন"], correct: 3 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ULSI (Ultra Large Scale Integration) টেকনোলজি ব্যবহৃত হয়?", options: ["তৃতীয়", "চতুর্থ", "পঞ্চম", "দ্বিতীয়"], correct: 2 },
+            { question: "কম্পিউটারের প্রজন্মকে প্রধানত কয়ভাগে ভাগ করা যায়?", options: ["২", "৩", "৪", "৫"], correct: 3 },
+            { question: "কোন ধরনের কম্পিউটারকে সুপারকম্পিউটারের একটি ছোট সংস্করণ বলা যায়?", options: ["মেইনফ্রেম", "মিনি কম্পিউটার", "সার্ভার", "ওয়ার্কস্টেশন"], correct: 1 },
+            { question: "প্রথম মাইক্রোপ্রসেসর Intel 4004 কত সালে তৈরি হয়?", options: ["১৯৭০", "১৯৭১", "১৯৭২", "১৯৭৫"], correct: 1 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ট্রানজিস্টর ও ম্যাগনেটিক কোর মেমরি ব্যবহার করা হয়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 1 },
+            { question: "প্রথম মিনি কম্পিউটার কোনটি?", options: ["IBM PC", "PDP-1", "IBM 360", "Apple I"], correct: 1 },
+            { question: "অ্যানালগ ও ডিজিটাল কম্পিউটারের মধ্যে পার্থক্য কী?", options: ["গতি", "ক্ষমতা", "ডেটা প্রক্রিয়াকরণের ধরণ", "আকার"], correct: 2 },
+            { question: "কোন ধরনের কম্পিউটার বিশেষ বৈজ্ঞানিক ও প্রকৌশল গবেষণার জন্য ব্যবহৃত হয়?", options: ["মাইক্রোকম্পিউটার", "মিনি কম্পিউটার", "হাইব্রিড কম্পিউটার", "সুপারকম্পিউটার"], correct: 3 },
+            { question: "কোন প্রজন্মের কম্পিউটারে অপারেটিং সিস্টেমের পাশাপাশি টাইম-শেয়ারিং ও মাল্টিপ্রোগ্রামিং ধারণার বিকাশ ঘটে?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 2 },
+            { question: "১৯৪০-১৯৫৬ সাল কোন প্রজন্মের কম্পিউটারের সময়কাল?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 0 },
+            { question: "১৯৫৬-১৯৬৩ সাল কোন প্রজন্মের কম্পিউটারের সময়কাল?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 1 },
+            { question: "১৯৬৪-১৯৭১ সাল কোন প্রজন্মের কম্পিউটারের সময়কাল?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 2 },
+            { question: "১৯৭১-বর্তমান কোন প্রজন্মের কম্পিউটারের সময়কাল?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 3 },
+            { question: "প্রথম বাণিজ্যিক মাইক্রোপ্রসেসর কোনটি?", options: ["Intel 8008", "Intel 4004", "Motorola 6800", "Zilog Z80"], correct: 1 },
+            { question: "অ্যানালিটিক্যাল ইঞ্জিনের ইনপুট ডিভাইস হিসেবে কী ব্যবহৃত হত?", options: ["পাঞ্চ কার্ড", "কি-বোর্ড", "মাউস", "মনিটর"], correct: 0 },
+            { question: "কোন ধরনের কম্পিউটার বিশেষ উদ্দেশ্যে নির্মিত হয়?", options: ["সুপারকম্পিউটার", "মেইনফ্রেম", "হাইব্রিড কম্পিউটার", "অ্যানালগ কম্পিউটার"], correct: 3 },
+            { question: "প্রথম প্রোগ্রামিং ভাষা FORTRAN কোন প্রজন্মের কম্পিউটারে ব্যবহৃত হয়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 1 },
+            { question: "কোন প্রজন্মের কম্পিউটারে VLSI (Very Large Scale Integration) প্রযুক্তির ব্যবহার হয়?", options: ["তৃতীয়", "চতুর্থ", "পঞ্চম", "দ্বিতীয়"], correct: 1 },
+            { question: "কম্পিউটারের ইতিহাসে প্রথম প্রোগ্রামার কে?", options: ["বিল গেটস", "স্টিভ জবস", "লেডি অ্যাডা লাভলেস", "চার্লস ব্যাবেজ"], correct: 2 },
+            { question: "কোন কম্পিউটারটি প্রথম ভ্যাকুয়াম টিউব ব্যবহার করেছিল?", options: ["Mark-I", "ENIAC", "UNIVAC I", "EDVAC"], correct: 1 },
+            { question: "প্রথম প্রোগ্রামযোগ্য গণনা যন্ত্র কোনটি?", options: ["অ্যাবাকাস", "প্যাসকেলাইন", "ডিফারেন্স ইঞ্জিন", "অ্যানালিটিক্যাল ইঞ্জিন"], correct: 3 },
+            { question: "কোন ধরনের কম্পিউটার ছোট ব্যবসা প্রতিষ্ঠান বা ডেডিকেটেড কাজের জন্য ব্যবহৃত হয়?", options: ["মেইনফ্রেম", "সুপারকম্পিউটার", "মিনি কম্পিউটার", "পার্সোনাল কম্পিউটার"], correct: 2 },
+            { question: "কোন ধরনের কম্পিউটার ডেটাবেজ ও ক্লায়েন্ট-সার্ভার সিস্টেমের জন্য ব্যবহৃত হয়?", options: ["মিনি কম্পিউটার", "মেইনফ্রেম", "সুপারকম্পিউটার", "মাইক্রোকম্পিউটার"], correct: 1 },
+            { question: "কোন প্রজন্মের কম্পিউটারে মাল্টিপ্রসেসিং সিস্টেম জনপ্রিয় হয়?", options: ["দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম"], correct: 2 },
+            { question: "প্রথম প্রজন্মের কম্পিউটারগুলোর একটি প্রধান সীমাবদ্ধতা কী ছিল?", options: ["অত্যন্ত ধীর গতি", "কম ধারণক্ষমতা", "আকার অনেক বড় ও তাপ উৎপন্ন করত", "প্রোগ্রাম করা কঠিন ছিল"], correct: 2 },
+            { question: "কোন কম্পিউটারটি বৈজ্ঞানিক গবেষণায় প্রথম ব্যবহৃত হয়?", options: ["ENIAC", "UNIVAC I", "Mark-I", "EDVAC"], correct: 2 },
+            { question: "প্রথম মাইক্রোপ্রসেসর Intel 4004 কত সালে তৈরি হয়?", options: ["১৯৬৮", "১৯৬৯", "১৯৭০", "১৯৭১"], correct: 3 },
+            { question: "কোন প্রজন্মের কম্পিউটারে উচ্চ গতি ও নির্ভরযোগ্যতা বৃদ্ধি পায়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 2 },
+            { question: "প্যাসকেলাইন তৈরির উদ্দেশ্য কী ছিল?", options: ["যোগ ও বিয়োগ", "গুণ ও ভাগ", "বর্গমূল", "ত্রিকোণমিতি"], correct: 0 },
+            { question: "কোন প্রজন্মের কম্পিউটারে কৃত্রিম বুদ্ধিমত্তা ও সমান্তরাল প্রসেসিংয়ের ধারণা বিকশিত হয়?", options: ["তৃতীয়", "চতুর্থ", "পঞ্চম", "দ্বিতীয়"], correct: 2 },
+            { question: "IBM PC-র প্রধান অংশ কোনটি?", options: ["মাইক্রোপ্রসেসর", "ট্রানজিস্টর", "ভ্যাকুয়াম টিউব", "ইন্টিগ্রেটেড সার্কিট"], correct: 0 },
+            { question: "UNIVAC-এর একটি প্রধান বৈশিষ্ট্য কী ছিল?", options: ["এটি প্রথম ইলেকট্রনিক ডিজিটাল কম্পিউটার ছিল", "এটি প্রথম বাণিজ্যিক উদ্দেশ্যে তৈরি করা হয়", "এটি প্রথম বাইনারি সিস্টেম ব্যবহার করে", "এটি প্রথম প্রোগ্রামেবল ছিল"], correct: 1 },
+            { question: "কোন কম্পিউটারটি IBM-এর প্রথম পার্সোনাল কম্পিউটার?", options: ["IBM System/360", "IBM PC 5150", "Apple I", "Macintosh"], correct: 1 },
+            { question: "ডিজিটাল কম্পিউটারের একটি প্রধান বৈশিষ্ট্য কী?", options: ["নিরবিচ্ছিন্ন ডেটা প্রসেস করে", "উচ্চ গতি ও ক্ষমতা", "শুধুমাত্র তাপমাত্রা পরিমাপ করে", "আকার অনেক বড়"], correct: 1 },
+            { question: "কোন প্রজন্মের কম্পিউটারে মডুলার ডিজাইন ব্যবহার করা হয়?", options: ["দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম"], correct: 1 },
+            { question: "কোন ধরনের কম্পিউটার একক ব্যবহারকারী এবং একক প্রোগ্রাম চালানোর জন্য ডিজাইন করা হয়েছে?", options: ["ডেস্কটপ", "ল্যাপটপ", "পার্সোনাল ডিজিটাল অ্যাসিস্ট্যান্ট (PDA)", "সুপারকম্পিউটার"], correct: 2 },
+            { question: "ENIAC কোন ধরনের প্রযুক্তি ব্যবহার করে?", options: ["ট্রানজিস্টর", "মাইক্রোপ্রসেসর", "ভ্যাকুয়াম টিউব", "ইন্টিগ্রেটেড সার্কিট"], correct: 2 },
+            { question: "প্রথম মাইক্রোপ্রসেসর কোনটি?", options: ["Motorola 6800", "Intel 4004", "Zilog Z80", "Intel 8080"], correct: 1 },
+            { question: "কোন কম্পিউটারটি প্রথম প্রোগ্রামযোগ্য মেকানিক্যাল কম্পিউটার?", options: ["প্যাসকেলাইন", "ডিফারেন্স ইঞ্জিন", "অ্যানালিটিক্যাল ইঞ্জিন", "ENIAC"], correct: 2 },
+            { question: "UNIVAC I কত সালে তৈরি হয়েছিল?", options: ["১৯৪৫", "১৯৪৬", "১৯৫০", "১৯৫১"], correct: 3 },
+            { question: "প্রথম প্রজন্মের কম্পিউটারের ইনপুট ও আউটপুট হিসেবে কী ব্যবহৃত হত?", options: ["কি-বোর্ড", "মাউস", "পাঞ্চ কার্ড ও ম্যাগনেটিক টেপ", "ডিস্ক ড্রাইভ"], correct: 2 },
+            { question: "দ্বিতীয় প্রজন্মের কম্পিউটারের একটি সুবিধা কী ছিল?", options: ["ছোট আকার ও কম বিদ্যুৎ খরচ", "খুব দ্রুত গতি", "ভ্যাকুয়াম টিউবের ব্যবহার", "খুব ব্যয়বহুল ছিল"], correct: 0 },
+            { question: "তৃতীয় প্রজন্মের কম্পিউটারের একটি সুবিধা কী ছিল?", options: ["ট্রানজিস্টরের ব্যবহার", "ভ্যাকুয়াম টিউবের ব্যবহার", "মাইক্রোপ্রসেসরের ব্যবহার", "ছোট আকার ও কম বিদ্যুৎ খরচ"], correct: 3 },
+            { question: "প্রথম মিনি কম্পিউটার PDP-1 কত সালে তৈরি হয়?", options: ["১৯৫৭", "১৯৬০", "১৯৬৫", "১৯৭০"], correct: 1 },
+            { question: "অ্যানালিটিক্যাল ইঞ্জিন কোন প্রযুক্তি ব্যবহার করত?", options: ["ইলেক্ট্রো-মেকানিক্যাল", "ভ্যাকুয়াম টিউব", "ইন্টিগ্রেটেড সার্কিট", "মাইক্রোপ্রসেসর"], correct: 0 },
+            { question: "কোন ধরনের কম্পিউটার সাধারণত তাপমাত্রা, চাপ ও গতি পরিমাপের জন্য ব্যবহৃত হয়?", options: ["ডিজিটাল", "অ্যানালগ", "হাইব্রিড", "সুপার"], correct: 1 },
+            { question: "কোন কম্পিউটারটি প্রথম বাইনারি সিস্টেম ব্যবহার করে?", options: ["Mark-I", "ENIAC", "EDVAC", "UNIVAC I"], correct: 2 },
+            { question: "কোন প্রজন্মের কম্পিউটারকে 'ল্যাপটপ যুগ' বলা হয়?", options: ["তৃতীয়", "চতুর্থ", "পঞ্চম", "দ্বিতীয়"], correct: 1 },
+            { question: "কোন কম্পিউটারকে 'পকেট কম্পিউটার'ও বলা হয়?", options: ["ডেস্কটপ", "ল্যাপটপ", "পামটপ", "মেইনফ্রেম"], correct: 2 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ফোরট্রান ও কোবল-এর মতো উচ্চস্তরের ভাষা জনপ্রিয়তা পায়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 1 },
+            { question: "কোন কম্পিউটারটি প্রধানত বড় ডেটা সেন্টারের জন্য তৈরি করা হয়?", options: ["মাইক্রোকম্পিউটার", "মিনি কম্পিউটার", "মেইনফ্রেম কম্পিউটার", "সুপারকম্পিউটার"], correct: 2 },
+            { question: "অ্যানালিটিক্যাল ইঞ্জিন কত সালে তৈরি করা হয়?", options: ["১৮২০", "১৮৩২", "১৮৩৩", "১৯৪০"], correct: 2 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ইন্টারনেট ও গ্রাফিক্যাল ইউজার ইন্টারফেস (GUI) জনপ্রিয় হয়?", options: ["দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম"], correct: 2 },
+            { question: "প্রথম মাইক্রোপ্রসেসর কোন কোম্পানি তৈরি করে?", options: ["Intel", "IBM", "Apple", "AMD"], correct: 0 },
+            { question: "UNIVAC-এর পূর্ণরূপ কী?", options: ["Universal Automatic Computer", "Universal Array Computer", "Universal Application Computer", "Unique Automatic Computer"], correct: 0 },
+            { question: "কম্পিউটারের ইতিহাসে প্রথম প্রোগ্রামার কে?", options: ["চার্লস ব্যাবেজ", "জন ভন নিউম্যান", "লেডি অ্যাডা লাভলেস", "অ্যালান টুরিং"], correct: 2 },
+            { question: "কোন কম্পিউটারটি প্রথম ভ্যাকুয়াম টিউব ব্যবহার করে?", options: ["Mark-I", "ENIAC", "UNIVAC I", "EDVAC"], correct: 1 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ট্রানজিস্টর ব্যবহার করা হয়?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 1 },
+            { question: "কোন ধরনের কম্পিউটার নিরবিচ্ছিন্ন ডেটা নিয়ে কাজ করে?", options: ["ডিজিটাল", "অ্যানালগ", "হাইব্রিড", "সুপার"], correct: 1 },
+            { question: "প্রথম বাণিজ্যিক কম্পিউটার কোনটি?", options: ["IBM PC", "Apple I", "UNIVAC I", "ENIAC"], correct: 2 },
+            { question: "কোন প্রজন্মের কম্পিউটারে ইন্টিগ্রেটেড সার্কিট (IC) ব্যবহৃত হয়েছিল?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], correct: 2 },
+            { question: "প্রথম মাইক্রোপ্রসেসর Intel 4004 কত সালে তৈরি হয়?", options: ["১৯৬৮", "১৯৬৯", "১৯৭০", "১৯৭১"], correct: 3 },
+            { question: "কোন প্রজন্মের কম্পিউটারে কৃত্রিম বুদ্ধিমত্তা ও সমান্তরাল প্রসেসিংয়ের ধারণা বিকশিত হয়?", options: ["দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম"], correct: 3 },
+            { question: "কোন কম্পিউটারকে 'কম্পিউটার অফ এ চিপ' বলা হয়?", options: ["মিনি কম্পিউটার", "মাইক্রোকম্পিউটার", "মেইনফ্রেম", "সুপারকম্পিউটার"], correct: 1 },
+            { question: "UNIVAC-এর একটি প্রধান বৈশিষ্ট্য কী ছিল?", options: ["এটি প্রথম ইলেকট্রনিক ডিজিটাল কম্পিউটার ছিল", "এটি প্রথম বাণিজ্যিক উদ্দেশ্যে তৈরি করা হয়", "এটি প্রথম বাইনারি সিস্টেম ব্যবহার করে", "এটি প্রথম প্রোগ্রামেবল ছিল"], correct: 1 }
+        ];
+
+        function loadQuiz() {
+            const quizDiv = document.getElementById('quiz');
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <h3 class="text-lg font-semibold mb-2">${index + 1}. ${q.question}</h3>
+                    ${q.options.map((option, i) => `
+                        <label class="option">
+                            <input type="radio" name="q${index}" value="${i}">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                quizDiv.appendChild(questionDiv);
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            const resultDiv = document.getElementById('result');
+            const correctAnswersDiv = document.getElementById('correct-answers');
+            correctAnswersDiv.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const questionDiv = document.getElementsByClassName('question')[index];
+                const options = questionDiv.getElementsByClassName('option');
+
+                if (selected && parseInt(selected.value) === q.correct) {
+                    score++;
+                    options[q.correct].classList.add('correct');
+                } else {
+                    if (selected) {
+                        options[parseInt(selected.value)].classList.add('incorrect');
+                    }
+                    options[q.correct].classList.add('correct');
+                }
+
+                const answerDiv = document.createElement('div');
+                answerDiv.innerHTML = `<p><strong>${index + 1}. ${q.question}</strong><br>সঠিক উত্তর: ${q.options[q.correct]}</p>`;
+                correctAnswersDiv.appendChild(answerDiv);
+            });
+
+            document.getElementById('score').textContent = score;
+            resultDiv.style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        loadQuiz();
+    </script>
+</body>
+</html>
